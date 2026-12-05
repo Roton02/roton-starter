@@ -1,0 +1,67 @@
+{
+  "name": "backend-starter",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Express + TypeScript + Prisma (MongoDB) backend starter",
+  "main": "dist/server.js",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "dev": "tsx watch --clear-screen=false src/server.ts",
+    "build": "prisma generate && tsc",
+    "start": "node ./dist/server.js",
+    "postinstall": "prisma generate",
+    "pm": "prisma db push",
+    "pg": "prisma generate",
+    "generate-module": "node module.js",
+    "lint:check": "eslint .",
+    "lint:fix": "eslint . --fix",
+    "prettier:check": "prettier --check .",
+    "prettier:fix": "prettier --write .",
+    "lint-prettier": "npm run lint:check && npm run prettier:check",
+    "typecheck": "tsc --noEmit && tsc --noEmit -p tsconfig.test.json",
+    "audit": "npm audit",
+    "audit:prod": "npm audit --omit=dev",
+    "audit:high": "npm audit --omit=dev --audit-level=high",
+    "test": "tsx --test test/*.test.ts"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "UNLICENSED",
+  "prisma": {
+    "schema": "./prisma/schema"
+  },
+  "dependencies": {
+    "@aws-sdk/client-s3": "^3.1185.0",
+    "@prisma/client": "^6.10.0",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.21.2",
+    "express-rate-limit": "^7.5.0",
+    "helmet": "^8.1.0",
+    "http-status": "^2.1.0",
+    "jsonwebtoken": "^9.0.2",
+    "multer": "^2.0.0",
+    "nodemailer": "^10.6.3",
+    "prisma": "^6.10.0",
+    "stripe": "^18.2.1",
+    "zod": "^4.1.0"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.15.0",
+    "@types/cors": "^2.8.17",
+    "@types/express": "^4.17.21",
+    "@types/jsonwebtoken": "^9.0.6",
+    "@types/multer": "^1.4.12",
+    "@types/node": "^20.11.30",
+    "@types/nodemailer": "^6.4.17",
+    "eslint": "^9.15.0",
+    "eslint-config-prettier": "^10.1.9",
+    "globals": "^16.5.0",
+    "prettier": "^3.4.1",
+    "tsx": "^4.23.15",
+    "typescript": "^5.4.3",
+    "typescript-eslint": "^8.18.0"
+  }
+}

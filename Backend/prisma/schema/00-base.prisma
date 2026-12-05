@@ -1,0 +1,12 @@
+// Base configuration for the multi-file Prisma schema.
+// Model files (for example example.prisma) are merged with this file. Keep exactly one generator
+// and one datasource here.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mongodb"
+  url      = env("DATABASE_URL")
+}

@@ -1,0 +1,8 @@
+node_modules
+# Keep environment variables out of version control
+
+.vercel
+dist
+.env
+.env.*
+!.env.example
